@@ -114,6 +114,30 @@
       margin-bottom: 15px;
     }
     .start-btn:hover { transform: scale(1.05); background: #b45309; }
+
+    .insta-credit {
+  margin-top: 15px;
+  font-size: 1rem;
+  font-weight: 500;
+  opacity: 0;
+  transform: translateY(20px);
+  transition: all 1s ease;
+  color: #555;
+}
+
+.insta-credit a {
+  background: linear-gradient(45deg, #f58529, #dd2a7b, #8134af, #515bd4);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+.insta-credit.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
   </style>
   <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
 </head>
@@ -134,6 +158,13 @@
       <div class="flower">🌸</div><div class="flower">💮</div><div class="flower">🏵️</div>
     </div>
   </div>
+  <!-- Final Message -->
+<div class="final-message" id="finalMessage">🌸 Happy Onam 🌸</div>
+
+<!-- Instagram Credit -->
+<div class="insta-credit" id="instaCredit">
+ by <a href="https://www.instagram.com/febzzz_._/" target="_blank">@febzzz_._</a>
+</div>
 
   <script>
     const dishes = [
@@ -184,6 +215,7 @@
           clearInterval(intervalId);
           setTimeout(() => {
             $finalMessage.addClass("show");
+              $("#instaCredit").addClass("show"); // 👈 show insta credit
           }, 1200);
         }
       }
