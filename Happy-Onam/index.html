@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Happy Onam 🎉</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: linear-gradient(135deg, #fff8e7 0%, #ffecb3 100%);
+      text-align: center;
+      padding: 20px;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+    }
+    .container { max-width: 1000px; margin: 0 auto; padding: 10px; }
+    h1 {
+      font-size: clamp(1.8rem, 5vw, 3rem);
+      color: #d97706;
+      margin-bottom: 10px;
+      text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+    }
+    .subtitle {
+      font-size: clamp(1rem, 3vw, 1.2rem);
+      color: #b45309;
+      margin-bottom: 20px;
+      padding: 0 10px;
+    }
+    .slideshow-container {
+      position: relative;
+      width: 100%;
+      max-width: 700px;
+      aspect-ratio: 16 / 10;
+      margin: 0 auto;
+      overflow: hidden;
+      border-radius: 12px;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+      background-color: #013704;
+      display: none; /* hidden until Start clicked */
+    }
+    .slide {
+      position: absolute;
+      top: 0; left: 0;
+      width: 100%; height: 100%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 0.6s ease-in-out;
+    }
+    .slide.active { opacity: 1; }
+    .dish-label {
+      position: absolute;
+      background: rgba(255, 255, 255, 0.9);
+      padding: 6px 12px;
+      border-radius: 15px;
+      font-weight: bold;
+      color: #854d0e;
+      box-shadow: 0 3px 6px rgba(0, 0, 0, 0.1);
+      opacity: 0;
+      transform: translateY(20px);
+      transition: all 0.4s ease;
+      z-index: 10;
+      font-size: clamp(0.7rem, 2.5vw, 1rem);
+    }
+    .dish-label.show { opacity: 1; transform: translateY(0); }
+    .counter {
+      margin: 15px 0;
+      font-size: clamp(0.9rem, 3vw, 1.1rem);
+      color: #4b5563;
+      font-weight: 500;
+      display: none;
+    }
+    .final-message {
+      margin-top: 20px;
+      font-size: clamp(1.5rem, 6vw, 2.5rem);
+      font-weight: bold;
+      color: #d97706;
+      opacity: 0;
+      transform: scale(0.5);
+      transition: all 1s ease;
+      text-shadow: 2px 2px 6px rgba(0,0,0,0.2);
+    }
+    .final-message.show { opacity: 1; transform: scale(1); }
+    .onam-decoration {
+      display: flex;
+      justify-content: center;
+      margin-top: 15px;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .flower {
+      font-size: clamp(1.5rem, 6vw, 2rem);
+      animation: float 3s ease-in-out infinite;
+    }
+    .flower:nth-child(1) { animation-delay: 0s; color: #f87171; }
+    .flower:nth-child(2) { animation-delay: 0.5s; color: #fbbf24; }
+    .flower:nth-child(3) { animation-delay: 1s; color: #34d399; }
+    .flower:nth-child(4) { animation-delay: 1.5s; color: #60a5fa; }
+    .flower:nth-child(5) { animation-delay: 2s; color: #c084fc; }
+    @keyframes float { 0%,100%{transform:translateY(0);} 50%{transform:translateY(-10px);} }
+    .start-btn {
+      background: #d97706;
+      color: white;
+      font-size: clamp(1rem, 4vw, 1.3rem);
+      padding: 12px 20px;
+      border: none;
+      border-radius: 12px;
+      cursor: pointer;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+      transition: transform 0.2s ease, background 0.3s ease;
+      margin-bottom: 15px;
+    }
+    .start-btn:hover { transform: scale(1.05); background: #b45309; }
+  </style>
+  <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+</head>
+<body>
+  <div class="container">
+    <h1>🌸 Happy Onam 🌸</h1>
+    <p class="subtitle">Sadhya pole life um variety aavatte… Happy Onam 🌸😂</p>
+    
+    <!-- Start Button -->
+    <button class="start-btn" id="startBtn">Start Sadhya 🍽️</button>
+
+    <!-- Slideshow -->
+    <div class="slideshow-container" id="slideshow"></div>
+    <div class="final-message" id="finalMessage">🌸 Happy Onam 🌸</div>
+    
+    <div class="onam-decoration">
+      <div class="flower">🌺</div><div class="flower">🌼</div>
+      <div class="flower">🌸</div><div class="flower">💮</div><div class="flower">🏵️</div>
+    </div>
+  </div>
+
+  <script>
+    const dishes = [
+      { name: "Empty Table", image: "./images/1.jpg" },
+      { name: "Banana Leaf", image: "./images/2.jpg" },
+      { name: "Rice", image: "./images/3.jpg" },
+      { name: "Sambar", image: "./images/4.jpg" },
+      { name: "Rasam", image: "./images/5.jpg" },
+      { name: "Avial", image: "./images/6.jpg" },
+      { name: "Kalan", image: "./images/7.jpg" },
+      { name: "Olan", image: "./images/8.jpg" },
+      { name: "Thoran", image: "./images/9.jpg" },
+      { name: "Pachadi", image: "./images/10.jpg" },
+      { name: "Kichadi", image: "./images/11.jpg" },
+      { name: "Pickle", image: "./images/12.jpg" },
+      { name: "Pappadam", image: "./images/13.jpg" },
+      { name: "Banana", image: "./images/14.jpg" },
+      { name: "Butter Milk", image: "./images/15.jpg" },
+      { name: "Payasam", image: "./images/16.jpg" },
+      { name: "Ghee", image: "./images/17.jpg" },
+      { name: "Served Table", image: "./images/18.jpg" },
+      { name: "Finished", image: "./images/19.jpg" },
+      { name: "Finished", image: "./images/20.jpg" },
+      { name: "Finished", image: "./images/21.jpg" },
+      { name: "Finished", image: "./images/22.jpg" }
+    ];
+
+    $(document).ready(function() {
+      const $slideshow = $("#slideshow");
+      const $finalMessage = $("#finalMessage");
+
+      dishes.forEach((dish, index) => {
+        const $slide = $('<img class="slide">').attr({ src: dish.image, alt: dish.name });
+        if (index === 0) $slide.addClass("active");
+        $slideshow.append($slide);
+      });
+
+      let currentSlide = 0;
+      let intervalId = null;
+
+      function showSlide(index) {
+        $(".slide").removeClass("active");
+        $(".dish-label").remove();
+        $(".slide").eq(index).addClass("active");
+        currentSlide = index;
+
+        if (currentSlide === dishes.length - 1) {
+          clearInterval(intervalId);
+          setTimeout(() => {
+            $finalMessage.addClass("show");
+          }, 1200);
+        }
+      }
+
+      function startSlideshow() {
+        $("#startBtn").hide();
+        $slideshow.show();
+
+        intervalId = setInterval(() => {
+          if (currentSlide < dishes.length - 1) {
+            showSlide(currentSlide + 1);
+          } else {
+            clearInterval(intervalId);
+          }
+        }, 700);
+      }
+
+      $("#startBtn").on("click", startSlideshow);
+    });
+  </script>
+</body>
+</html>
